@@ -1,10 +1,13 @@
 # ts-starter
 
-A TypeScript project scaffold using Bun, tslog, oxfmt, and oxlint.
+A TypeScript project scaffold using pnpm, tsx, vitest, tslog, oxfmt, and oxlint.
 
 ## Tech Stack
 
-- **Runtime**: [Bun](https://bun.sh) - Fast JavaScript runtime & package manager
+- **Package Manager**: [pnpm](https://pnpm.io) - Fast, disk space efficient package manager
+- **Runtime**: [tsx](https://github.com/privatenumber/tsx) - TypeScript execution via esbuild
+- **Testing**: [vitest](https://vitest.dev) - Fast Vite-native test framework
+- **Building**: [tsup](https://tsup.egoist.dev) - Bundle TypeScript with esbuild
 - **Logging**: [tslog](https://github.com/fullstack-build/tslog) - Powerful TypeScript logger
 - **Formatting**: [oxfmt](https://oxc.rs/) - Fast code formatter from oxc
 - **Linting**: [oxlint](https://oxc.rs/) - Fast linter from oxc
@@ -13,31 +16,32 @@ A TypeScript project scaffold using Bun, tslog, oxfmt, and oxlint.
 
 ```bash
 # Install dependencies
-bun install
+pnpm install
 
 # Run in development mode (with watch)
-bun dev
+pnpm dev
 
 # Run once
-bun start
+pnpm start
 
 # Build for production
-bun run build
+pnpm build
 ```
 
 ## Scripts
 
-| Script          | Description                          |
-| --------------- | ------------------------------------ |
-| `bun dev`       | Run with file watching               |
-| `bun start`     | Run the application                  |
-| `bun run build` | Build for production                 |
-| `bun run lint`  | Lint code with oxlint                |
-| `bun run lint:fix` | Lint and auto-fix issues          |
-| `bun run format`| Format code with oxfmt               |
-| `bun run format:check` | Check formatting without changes |
-| `bun run check` | Run format check, lint, and typecheck |
-| `bun test`      | Run tests                            |
+| Script              | Description                          |
+| ------------------- | ------------------------------------ |
+| `pnpm dev`          | Run with file watching               |
+| `pnpm start`        | Run the application                  |
+| `pnpm build`        | Build for production                 |
+| `pnpm lint`         | Lint code with oxlint                |
+| `pnpm lint:fix`     | Lint and auto-fix issues             |
+| `pnpm format`       | Format code with oxfmt               |
+| `pnpm format:check` | Check formatting without changes     |
+| `pnpm check`        | Run format check, lint, and typecheck |
+| `pnpm test`         | Run tests                            |
+| `pnpm test:watch`   | Run tests in watch mode              |
 
 ## Project Structure
 
