@@ -16,12 +16,12 @@
     "test:watch": "vitest"
   },
   "devDependencies": {
-    "@typescript/native-preview": "7.0.0-dev.20260617.2",
+    "@typescript/native-preview": "7.0.0-dev.20260707.2",
     "oxfmt": "^0.21.0",
     "oxlint": "^1.36.0",
     "tsup": "^8.0.0",
     "tsx": "^4.0.0",
-    "typescript": "^6.0.3",
+    "typescript": "^7.0.2",
     "vitest": "^3.0.0"
   },
   "dependencies": {
