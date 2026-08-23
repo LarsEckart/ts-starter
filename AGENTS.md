@@ -4,7 +4,7 @@ Project guidelines for AI assistants.
 
 ## Project Overview
 
-TypeScript project using Bun as runtime, package manager, bundler (`bun build`), and test runner (`bun test`), with tslog for logging, oxfmt for formatting, oxlint for linting, and TypeScript 7 (`tsc --noEmit`) for typechecking.
+TypeScript project using Bun as runtime, package manager, bundler (`bun build`), and test runner (`bun test`), with tslog for logging, oxfmt for formatting, oxlint (plus the vendored anti-slop plugin) for linting, and TypeScript 7 (`tsc --noEmit`) for typechecking.
 
 ## Commands
 
@@ -21,7 +21,8 @@ TypeScript project using Bun as runtime, package manager, bundler (`bun build`),
 ## Code Style
 
 - Use oxfmt for formatting (run `bun run format` before committing)
-- Use oxlint for linting
+- Use oxlint for linting; config lives in `oxlint.config.ts`
+- The vendored anti-slop plugin (`tools/oxlint/anti-slop/`) bans patterns like chained type assertions, `unknown` params/returns, and module mocking; type assertions need a `SAFETY:` comment
 - Strict TypeScript settings enabled
 - Tests use the built-in `bun:test` module (`import { describe, expect, it } from "bun:test"`)
 - Use the configured tslog logger from `src/logger.ts`
@@ -31,4 +32,5 @@ TypeScript project using Bun as runtime, package manager, bundler (`bun build`),
 
 - `src/` - Source code
 - `src/logger.ts` - Configured tslog instance
+- `tools/oxlint/anti-slop/` - Vendored oxlint plugin (don't lint/format, but do maintain)
 - `dist/` - Build output (gitignored)

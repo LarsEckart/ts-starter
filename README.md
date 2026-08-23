@@ -10,7 +10,7 @@ A TypeScript project scaffold using Bun, tslog, oxfmt, and oxlint.
 - **Typechecking**: [TypeScript 7](https://devblogs.microsoft.com/typescript/) - Native (Go) compiler via `tsc --noEmit` (Bun runs TS without typechecking, so this stays a separate step)
 - **Logging**: [tslog](https://github.com/fullstack-build/tslog) - Powerful TypeScript logger
 - **Formatting**: [oxfmt](https://oxc.rs/) - Fast code formatter from oxc
-- **Linting**: [oxlint](https://oxc.rs/) - Fast linter from oxc
+- **Linting**: [oxlint](https://oxc.rs/) - Fast linter from oxc, extended with the vendored [anti-slop](https://github.com/dmmulroy/anti-slop) plugin (`tools/oxlint/anti-slop/`) that rejects low-evidence TypeScript patterns
 
 ## Getting Started
 
@@ -52,7 +52,9 @@ bun run build
 │   ├── index.ts        # Application entry point
 │   ├── index.test.ts   # Example test (bun:test)
 │   └── logger.ts       # tslog configuration
-├── oxlint.json         # oxlint configuration
+├── oxlint.config.ts  # oxlint configuration (incl. anti-slop plugin)
+├── tools/
+│   └── oxlint/anti-slop/  # Vendored oxlint plugin (ours to maintain)
 ├── tsconfig.json       # TypeScript configuration
 └── package.json
 ```
@@ -74,6 +76,10 @@ myLogger.debug("Module initialized");
 // Log with structured data
 log.info("User action", { userId: "123", action: "login" });
 ```
+
+## Linting
+
+Lint rules live in `oxlint.config.ts`. On top of oxlint's built-ins, the vendored [anti-slop](https://github.com/dmmulroy/anti-slop) plugin adds rules that reject low-signal patterns: chained type assertions, `unknown` parameters/returns, ad hoc `typeof` narrowing, module mocking, and more. Type assertions need a `SAFETY:` comment stating the checked invariant. The plugin files are vendored, not an npm dependency — read them and adjust them to your standards.
 
 ## License
 
