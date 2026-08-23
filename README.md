@@ -1,54 +1,56 @@
 # ts-starter
 
-A TypeScript project scaffold using pnpm, tsx, vitest, tslog, oxfmt, and oxlint.
+A TypeScript project scaffold using Bun, tslog, oxfmt, and oxlint.
 
 ## Tech Stack
 
-- **Package Manager**: [pnpm](https://pnpm.io) - Fast, disk space efficient package manager
-- **Runtime**: [tsx](https://github.com/privatenumber/tsx) - TypeScript execution via esbuild
-- **Testing**: [vitest](https://vitest.dev) - Fast Vite-native test framework
-- **Building**: [tsup](https://tsup.egoist.dev) - Bundle TypeScript with esbuild
+- **Runtime & Package Manager**: [Bun](https://bun.sh) - Runs TypeScript natively, installs packages, bundles, and tests
+- **Testing**: [bun test](https://bun.sh/docs/cli/test) - Bun's built-in, Jest-compatible test runner
+- **Building**: [bun build](https://bun.sh/docs/bundler) - Bun's built-in bundler
+- **Typechecking**: [TypeScript 7](https://devblogs.microsoft.com/typescript/) - Native (Go) compiler via `tsc --noEmit` (Bun runs TS without typechecking, so this stays a separate step)
 - **Logging**: [tslog](https://github.com/fullstack-build/tslog) - Powerful TypeScript logger
 - **Formatting**: [oxfmt](https://oxc.rs/) - Fast code formatter from oxc
 - **Linting**: [oxlint](https://oxc.rs/) - Fast linter from oxc
 
 ## Getting Started
 
+Requires [Bun](https://bun.sh) 1.4+.
+
 ```bash
 # Install dependencies
-pnpm install
+bun install
 
 # Run in development mode (with watch)
-pnpm dev
+bun dev
 
 # Run once
-pnpm start
+bun start
 
 # Build for production
-pnpm build
+bun run build
 ```
 
 ## Scripts
 
-| Script              | Description                          |
-| ------------------- | ------------------------------------ |
-| `pnpm dev`          | Run with file watching               |
-| `pnpm start`        | Run the application                  |
-| `pnpm build`        | Build for production                 |
-| `pnpm lint`         | Lint code with oxlint                |
-| `pnpm lint:fix`     | Lint and auto-fix issues             |
-| `pnpm format`       | Format code with oxfmt               |
-| `pnpm format:check` | Check formatting without changes     |
-| `pnpm check`        | Run format check, lint, and typecheck |
-| `pnpm test`         | Run tests                            |
-| `pnpm test:watch`   | Run tests in watch mode              |
+| Script               | Description                           |
+| -------------------- | ------------------------------------- |
+| `bun dev`            | Run with file watching                |
+| `bun start`          | Run the application                   |
+| `bun run build`      | Bundle to `dist/` with `bun build`    |
+| `bun run lint`       | Lint code with oxlint                 |
+| `bun run lint:fix`   | Lint and auto-fix issues              |
+| `bun run format`     | Format code with oxfmt                |
+| `bun run format:check` | Check formatting without changes    |
+| `bun run check`      | Run format check, lint, and typecheck |
+| `bun test`           | Run tests                             |
+| `bun test --watch`   | Run tests in watch mode               |
 
 ## Project Structure
 
 ```
 ├── src/
 │   ├── index.ts        # Application entry point
-│   ├── index.test.ts   # Example test
+│   ├── index.test.ts   # Example test (bun:test)
 │   └── logger.ts       # tslog configuration
 ├── oxlint.json         # oxlint configuration
 ├── tsconfig.json       # TypeScript configuration

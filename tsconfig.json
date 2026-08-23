@@ -29,7 +29,10 @@
     // Paths
     "paths": {
       "@/*": ["./src/*"]
-    }
+    },
+
+    // Runtime types (Bun); explicit list because tsc 7 doesn't auto-include @types here
+    "types": ["bun"]
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist"]

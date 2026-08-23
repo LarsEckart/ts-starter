@@ -4,27 +4,24 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "tsx watch src/index.ts",
-    "start": "tsx src/index.ts",
-    "build": "tsup src/index.ts --format esm --outDir dist --clean",
+    "dev": "bun --watch src/index.ts",
+    "start": "bun src/index.ts",
+    "build": "bun build src/index.ts --outdir dist --target bun --minify",
     "lint": "oxlint src",
     "lint:fix": "oxlint src --fix",
     "format": "oxfmt --write src",
-    "format:check": "oxfmt src",
-    "check": "pnpm format:check && pnpm lint && tsgo --noEmit",
-    "test": "vitest run",
-    "test:watch": "vitest"
+    "format:check": "oxfmt --check src",
+    "check": "bun run format:check && bun run lint && tsc --noEmit",
+    "test": "bun test",
+    "test:watch": "bun test --watch"
   },
   "devDependencies": {
-    "@typescript/native-preview": "7.0.0-dev.20260707.2",
-    "oxfmt": "^0.21.0",
-    "oxlint": "^1.36.0",
-    "tsup": "^8.0.0",
-    "tsx": "^4.0.0",
-    "typescript": "^7.0.2",
-    "vitest": "^3.0.0"
+    "@types/bun": "^1.4.0",
+    "oxfmt": "^0.64.0",
+    "oxlint": "^1.79.0",
+    "typescript": "^7.0.2"
   },
   "dependencies": {
-    "tslog": "^4.10.2"
+    "tslog": "^5.1.0"
   }
 }
