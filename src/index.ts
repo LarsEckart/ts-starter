@@ -17,9 +17,9 @@ log.error("This is an error log");
 
 // Example with structured data
 log.info("User action", {
-  userId: "123",
   action: "login",
   timestamp: new Date().toISOString(),
+  userId: "123",
 });
 
 log.info("Application ready! 🚀");
