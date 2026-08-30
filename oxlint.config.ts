@@ -1,16 +1,43 @@
-import nkzw from "@nkzw/oxlint-config";
 import { defineConfig } from "oxlint";
 
 export default defineConfig({
-  extends: [nkzw],
   ignorePatterns: [
     "dist",
     "node_modules",
     // Vendored oxlint plugin, maintained separately from our code
     "tools/oxlint/anti-slop/**",
   ],
-  // Remove React plugin rules because this starter is not a React project.
-  plugins: ["typescript", "import", "oxc", "unicorn"],
+  // Keep every built-in plugin registered so category settings cover all Oxlint rules.
+  plugins: [
+    "eslint",
+    "react",
+    "unicorn",
+    "typescript",
+    "oxc",
+    "import",
+    "jsdoc",
+    "jest",
+    "vitest",
+    "jsx-a11y",
+    "nextjs",
+    "react-perf",
+    "promise",
+    "node",
+    "vue",
+  ],
+  categories: {
+    correctness: "error",
+    nursery: "error",
+    pedantic: "error",
+    perf: "error",
+    restriction: "error",
+    style: "error",
+    suspicious: "error",
+  },
+  options: {
+    denyWarnings: true,
+    typeAware: true,
+  },
   jsPlugins: [
     { name: "anti-slop", specifier: "./tools/oxlint/anti-slop/index.ts" },
   ],
